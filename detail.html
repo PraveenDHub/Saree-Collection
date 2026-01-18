@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deep Maroon Kancheepuram Silk Saree | Pothys Premium</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .breadcrumb {
+            padding: 20px 0;
+            font-size: 13px;
+            color: var(--text-light);
+        }
+
+        .breadcrumb span {
+            margin: 0 10px;
+        }
+
+        .product-main {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 80px;
+        }
+
+        .product-gallery {
+            display: flex;
+            gap: 20px;
+        }
+
+        .thumbnails {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .thumb {
+            width: 80px;
+            height: 100px;
+            border-radius: 5px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+
+        .thumb.active {
+            border-color: var(--primary-color);
+        }
+
+        .thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .main-image {
+            flex: 1;
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 700px;
+        }
+
+        .main-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-info h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .sku {
+            font-size: 13px;
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .rating {
+            color: #f39c12;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .price-row {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .current-price {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .old-price {
+            font-size: 20px;
+            color: #999;
+            text-decoration: line-through;
+        }
+
+        .discount-badge {
+            background: #ffebee;
+            color: var(--primary-color);
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .stock-info {
+            background: #fff9f9;
+            padding: 12px 20px;
+            border-radius: 5px;
+            font-size: 13px;
+            margin-bottom: 30px;
+            border-left: 3px solid var(--primary-color);
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .btn-add-cart {
+            flex: 2;
+            height: 55px;
+            font-size: 16px;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .btn-wishlist {
+            flex: 1;
+            height: 55px;
+            font-size: 16px;
+            background: white;
+            border: 1px solid #ddd;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .delivery-check {
+            border: 1px solid var(--border-color);
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+        }
+
+        .delivery-check label {
+            display: block;
+            margin-bottom: 15px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .check-input {
+            display: flex;
+        }
+
+        .check-input input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-right: none;
+            border-radius: 4px 0 0 4px;
+            outline: none;
+        }
+
+        .check-input button {
+            background: #1a1a1a;
+            color: white;
+            padding: 0 25px;
+            border: none;
+            border-radius: 0 4px 4px 0;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .trust-icons {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 0;
+            border-top: 1px solid #eee;
+        }
+
+        .trust-item {
+            text-align: center;
+            font-size: 11px;
+            color: var(--text-light);
+        }
+
+        .trust-item i {
+            display: block;
+            font-size: 20px;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+        }
+
+        .product-tabs {
+            border-bottom: 1px solid #eee;
+            display: flex;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .tab-btn {
+            padding: 15px 0;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-light);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .tab-btn.active {
+            color: var(--text-color);
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--primary-color);
+        }
+
+        .look-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .look-card {
+            text-align: center;
+        }
+
+        .look-img {
+            height: 250px;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .look-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .look-card h4 {
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            margin-bottom: 5px;
+        }
+
+        .look-card .price {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="announcement-bar">
+        FREE SHIPPING ON ALL ORDERS ABOVE ₹5000 | WORLDWIDE DELIVERY AVAILABLE
+    </div>
+
+    <header>
+        <div class="container header-inner">
+            <div class="logo">
+                <a href="index.html"
+                    style="font-family: 'Playfair Display', serif; font-size: 24px; color: var(--primary-color); font-weight: 700;">PREMIUM
+                    TEXTILES</a>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html">Silk Sarees</a>
+                <a href="products.html">Collections</a>
+                <a href="#">Jewelry</a>
+                <a href="#">Boutique</a>
+                <a href="#">Gifts</a>
+            </nav>
+            <div class="header-actions">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search for silk, jewelry...">
+                </div>
+                <div class="action-icons">
+                    <a href="#"><i class="far fa-heart"></i></a>
+                    <a href="#"><i class="fas fa-shopping-bag"></i></a>
+                    <a href="#"><i class="far fa-user"></i></a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="breadcrumb">
+            <a href="index.html">Home</a> <span>/</span> <a href="products.html">Silk Sarees</a> <span>/</span> <a
+                href="#">Kancheepuram Silk</a> <span>/</span> <strong>Deep Maroon Kancheepuram</strong>
+        </div>
+
+        <div class="product-main">
+            <div class="product-gallery">
+                <div class="thumbnails">
+                    <div class="thumb active"><img src="prod_detail_main.png"></div>
+                    <div class="thumb"><img src="prod_maroon_detail_1.png"></div>
+                    <div class="thumb"><img src="prod_maroon_saree.png"></div>
+                    <div class="thumb" style="position: relative;">
+                        <img src="cat_kancheepuram.png">
+                        <div
+                            style="position: absolute; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; color: white;">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="main-image">
+                    <img src="prod_detail_main.png" alt="Maroon Saree" id="mainProdImg">
+                    <div
+                        style="position: absolute; top: 20px; right: 20px; display: flex; flex-direction: column; gap: 15px;">
+                        <div
+                            style="background: white; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow); cursor: pointer;">
+                            <i class="fas fa-search-plus"></i></div>
+                        <div
+                            style="background: white; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow); cursor: pointer;">
+                            <i class="fas fa-share-alt"></i></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-info">
+                <div class="rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <span style="color: #666; margin-left: 10px;">(128 reviews)</span>
+                </div>
+                <h1>Deep Maroon Kancheepuram Silk Saree</h1>
+                <p class="sku">SKU: PTH-KNC-00421 | Hand-woven Mulberry Silk</p>
+
+                <div class="price-row">
+                    <span class="current-price">₹45,500</span>
+                    <span class="old-price">₹52,000</span>
+                    <span class="discount-badge">12.5% OFF</span>
+                </div>
+                <p style="font-size: 12px; color: #666; margin-bottom: 25px;">Price inclusive of all taxes and shipping
+                    within India.</p>
+
+                <div class="stock-info">
+                    <i class="far fa-eye" style="margin-right: 10px; color: var(--primary-color);"></i>
+                    <strong>14 people viewed this in the last 24 hours.</strong>
+                </div>
+
+                <div class="action-btns">
+                    <button class="btn btn-primary btn-add-cart"><i class="fas fa-shopping-bag"
+                            style="margin-right: 10px;"></i> Add to Cart</button>
+                    <button class="btn btn-wishlist"><i class="far fa-heart" style="margin-right: 10px;"></i>
+                        Wishlist</button>
+                </div>
+
+                <div class="delivery-check">
+                    <label>CHECK DELIVERY</label>
+                    <div class="check-input">
+                        <input type="text" placeholder="Enter Pincode">
+                        <button>CHECK</button>
+                    </div>
+                    <p style="font-size: 11px; margin-top: 10px; color: #666;"><i class="fas fa-truck"
+                            style="margin-right: 5px;"></i> Free shipping on orders above ₹10,000. Expected delivery
+                        within 3-5 business days.</p>
+                </div>
+
+                <div class="trust-icons">
+                    <div class="trust-item">
+                        <i class="fas fa-check-circle"></i>
+                        100% AUTHENTIC
+                    </div>
+                    <div class="trust-item">
+                        <i class="fas fa-award"></i>
+                        SILK MARK
+                    </div>
+                    <div class="trust-item">
+                        <i class="fas fa-shipping-fast"></i>
+                        GLOBAL SHIPPING
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-details-tabs">
+            <div class="product-tabs">
+                <div class="tab-btn active">DESCRIPTION</div>
+                <div class="tab-btn">SPECIFICATIONS</div>
+                <div class="tab-btn">CARE INSTRUCTIONS</div>
+            </div>
+            <div class="tab-content"
+                style="max-width: 800px; color: var(--text-light); font-size: 14px; line-height: 1.8;">
+                <p style="margin-bottom: 20px;">This exquisite Deep Maroon Kancheepuram Silk Saree is a testament to
+                    timeless elegance. Handwoven by master artisans in the heart of Tamil Nadu, it features authentic
+                    mulberry silk and pure gold zari that lends a regal shimmer to the intricate temple patterns.</p>
+                <p style="margin-bottom: 20px;">The pallu is a canvas of traditional storytelling, featuring annapakshi
+                    and floral motifs that cascade down with liquid grace. Perfect for weddings, grand festivities, and
+                    bridal trousseaus.</p>
+                <div
+                    style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 30px; font-weight: 600; color: var(--text-color);">
+                    <div><i class="fas fa-square"
+                            style="font-size: 8px; vertical-align: middle; margin-right: 10px; color: var(--primary-color);"></i>
+                        100% PURE MULBERRY SILK</div>
+                    <div><i class="fas fa-square"
+                            style="font-size: 8px; vertical-align: middle; margin-right: 10px; color: var(--primary-color);"></i>
+                        CERTIFIED HANDLOOM MARK</div>
+                    <div><i class="fas fa-square"
+                            style="font-size: 8px; vertical-align: middle; margin-right: 10px; color: var(--primary-color);"></i>
+                        AUTHENTIC GOLD ZARI</div>
+                    <div><i class="fas fa-square"
+                            style="font-size: 8px; vertical-align: middle; margin-right: 10px; color: var(--primary-color);"></i>
+                        INCLUDES UNSTITCHED BLOUSE</div>
+                </div>
+            </div>
+        </div>
+
+        <section class="complete-the-look" style="margin-top: 80px;">
+            <div class="section-title"
+                style="text-align: left; display: flex; justify-content: space-between; align-items: flex-end;">
+                <div>
+                    <h2 style="font-size: 28px;">Complete the Look</h2>
+                    <p style="font-size: 14px; color: var(--text-light);">Hand-picked accessories to elevate your
+                        ensemble.</p>
+                </div>
+                <div class="slider-controls" style="display: flex; gap: 10px;">
+                    <button
+                        style="width: 35px; height: 35px; border-radius: 50%; border: 1px solid #ddd; background: white;"><i
+                            class="fas fa-chevron-left"></i></button>
+                    <button
+                        style="width: 35px; height: 35px; border-radius: 50%; border: 1px solid #ddd; background: white;"><i
+                            class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+            <div class="look-grid">
+                <div class="look-card">
+                    <div class="look-img"><img src="look_necklace.png"></div>
+                    <h4>Temple Gold Necklace Set</h4>
+                    <span class="price">₹12,400</span>
+                </div>
+                <div class="look-card">
+                    <div class="look-img"><img src="look_bag.png"></div>
+                    <h4>Zardosi Gold Potli Bag</h4>
+                    <span class="price">₹3,200</span>
+                </div>
+                <div class="look-card">
+                    <div class="look-img"><img src="cat_kancheepuram.png"></div>
+                    <h4>Set of 4 Temple Bangles</h4>
+                    <span class="price">₹8,900</span>
+                </div>
+                <div class="look-card">
+                    <div class="look-img"><img src="prod_ivory_saree.png"></div>
+                    <h4>Contrast Gold Blouse Fabric</h4>
+                    <span class="price">₹2,800</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        <h3 style="font-family: 'Playfair Display', serif; font-size: 24px; color: white;">PREMIUM
+                            TEXTILES</h3>
+                    </div>
+                    <p>Defining luxury and tradition through the finest silks for over a century. Our legacy is woven
+                        into every thread.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>SHOP</h4>
+                    <ul>
+                        <li><a href="#">New Arrivals</a></li>
+                        <li><a href="#">Bridal Collection</a></li>
+                        <li><a href="#">Men's Ethnic</a></li>
+                        <li><a href="#">Kids Wear</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>SUPPORT</h4>
+                    <ul>
+                        <li><a href="#">Shipping Policy</a></li>
+                        <li><a href="#">Returns & Exchanges</a></li>
+                        <li><a href="#">Bulk Orders</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="newsletter">
+                    <h4>NEWSLETTER</h4>
+                    <p>Subscribe to receive updates and exclusive offers.</p>
+                    <div class="subscribe-box">
+                        <input type="email" placeholder="Email Address">
+                        <button class="btn btn-primary" style="border-radius: 0;">JOIN</button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Pothys Premium Silk. All Rights Reserved.</p>
+                <div class="footer-icons" style="display: flex; gap: 15px; color: #777;">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

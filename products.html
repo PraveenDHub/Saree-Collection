@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pure Silk Sarees | Pothys Premium</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .breadcrumb {
+            padding: 20px 0;
+            font-size: 13px;
+            color: var(--text-light);
+        }
+
+        .breadcrumb a {
+            color: var(--text-light);
+        }
+
+        .breadcrumb span {
+            margin: 0 10px;
+        }
+
+        .listing-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .filters {
+            border: 1px solid var(--border-color);
+            padding: 25px;
+            border-radius: 10px;
+            height: fit-content;
+        }
+
+        .filter-group {
+            margin-bottom: 30px;
+        }
+
+        .filter-group h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .color-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .color-circle {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 1px solid #ddd;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: var(--text-light);
+            cursor: pointer;
+        }
+
+        .checkbox-item input {
+            accent-color: var(--primary-color);
+        }
+
+        .listing-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .sort-by select {
+            padding: 8px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 50px;
+        }
+
+        .page-btn {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .page-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .page-btn:hover:not(.active) {
+            background: #f5f5f5;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="announcement-bar">
+        FREE SHIPPING ON ALL ORDERS ABOVE ₹5000 | WORLDWIDE DELIVERY AVAILABLE
+    </div>
+
+    <header>
+        <div class="container header-inner">
+            <div class="logo">
+                <a href="index.html"
+                    style="font-family: 'Playfair Display', serif; font-size: 24px; color: var(--primary-color); font-weight: 700;">PREMIUM
+                    TEXTILES</a>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html">Collections</a>
+                <a href="products.html">New Arrivals</a>
+                <a href="#">Occasions</a>
+                <a href="#">Contact</a>
+            </nav>
+            <div class="header-actions">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search silk, zari, weaves...">
+                </div>
+                <div class="action-icons">
+                    <a href="#"><i class="far fa-heart"></i></a>
+                    <a href="#"><i class="fas fa-shopping-bag"></i></a>
+                </div>
+                <a href="#" class="account-btn">Account</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="breadcrumb">
+            <a href="index.html">Home</a> <span>/</span> <a href="#">Ethnic Wear</a> <span>/</span> <strong>Pure Silk
+                Sarees</strong>
+        </div>
+
+        <div class="category-hero" style="margin-bottom: 40px;">
+            <h1 style="font-size: 42px; margin-bottom: 10px;">Pure Silk Sarees</h1>
+            <p style="color: var(--text-light); max-width: 800px;">Experience the legacy of Kancheepuram, Banarasi, and
+                Mysore silk weaves. Handpicked for timeless elegance and festive grandeur. <span
+                    style="float: right; font-weight: 600; color: var(--text-color);">642 Styles Found</span></p>
+        </div>
+
+        <div class="listing-layout">
+            <aside class="filters">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                    <h3 style="font-family: 'Inter', sans-serif; font-size: 18px;">Filters</h3>
+                    <a href="#" style="font-size: 12px; color: var(--primary-color); font-weight: 600;">Clear All</a>
+                </div>
+
+                <div class="filter-group">
+                    <h4>Color <i class="fas fa-chevron-up"></i></h4>
+                    <div class="color-options">
+                        <div class="color-circle" style="background: #800000;"></div>
+                        <div class="color-circle" style="background: #000080;"></div>
+                        <div class="color-circle" style="background: #008000;"></div>
+                        <div class="color-circle" style="background: #FFFF00;"></div>
+                        <div class="color-circle" style="background: #FF00FF;"></div>
+                        <div class="color-circle" style="background: #800080;"></div>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <h4>Material <i class="fas fa-chevron-up"></i></h4>
+                    <div class="checkbox-group">
+                        <label class="checkbox-item"><input type="checkbox" checked> Kancheepuram Silk</label>
+                        <label class="checkbox-item"><input type="checkbox"> Banarasi Silk</label>
+                        <label class="checkbox-item"><input type="checkbox"> Mysore Silk</label>
+                        <label class="checkbox-item"><input type="checkbox"> Tussar Silk</label>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <h4>Price Range <i class="fas fa-chevron-down"></i></h4>
+                </div>
+
+                <div class="filter-group">
+                    <h4>Occasion <i class="fas fa-chevron-down"></i></h4>
+                </div>
+            </aside>
+
+            <div class="listing-main">
+                <div class="listing-header">
+                    <div class="tabs" style="display: flex; gap: 30px; border-bottom: 1px solid #eee;">
+                        <a href="#"
+                            style="padding: 10px 0; border-bottom: 2px solid var(--primary-color); color: var(--primary-color); font-weight: 600; font-size: 14px;">All
+                            Products</a>
+                        <a href="#" style="padding: 10px 0; color: var(--text-light); font-size: 14px;">Best Sellers</a>
+                        <a href="#" style="padding: 10px 0; color: var(--text-light); font-size: 14px;">New Arrivals</a>
+                    </div>
+                    <div class="sort-by">
+                        <label style="font-size: 14px; margin-right: 10px; color: var(--text-light);">SORT BY:</label>
+                        <select>
+                            <option>Relevance</option>
+                            <option>Price: Low to High</option>
+                            <option>Price: High to Low</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="product-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px;">
+                    <!-- Product Item -->
+                    <div class="product-card" onclick="window.location.href='detail.html'" style="cursor: pointer;">
+                        <div class="product-img"
+                            style="position: relative; height: 380px; border-radius: 8px; overflow: hidden;">
+                            <img src="prod_maroon_saree.png" alt="Saree"
+                                style="width: 100%; height: 100%; object-fit: cover;">
+                            <span
+                                style="position: absolute; top: 12px; left: 12px; background: var(--primary-color); color: white; padding: 3px 8px; font-size: 9px; font-weight: 700; border-radius: 2px; text-transform: uppercase;">Pure
+                                Silk</span>
+                            <div class="wishlist-btn"
+                                style="position: absolute; top: 12px; right: 12px; background: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                                <i class="far fa-heart"></i>
+                            </div>
+                        </div>
+                        <div class="product-details" style="padding: 15px 0;">
+                            <h3 style="font-size: 15px; margin-bottom: 5px; font-family: 'Inter', sans-serif;">Maroon &
+                                Gold Kancheepuram Weaver Special</h3>
+                            <p style="font-size: 12px; color: var(--text-light); margin-bottom: 8px;">Heritage
+                                Collection</p>
+                            <div class="price" style="display: flex; align-items: center; gap: 8px;">
+                                <span style="font-weight: 700; font-size: 16px;">₹24,500</span>
+                                <span
+                                    style="text-decoration: line-through; color: #999; font-size: 12px;">₹28,999</span>
+                                <span style="color: #4caf50; font-size: 12px; font-weight: 600;">15% OFF</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-img"
+                            style="position: relative; height: 380px; border-radius: 8px; overflow: hidden;">
+                            <img src="cat_kancheepuram.png" alt="Saree"
+                                style="width: 100%; height: 100%; object-fit: cover;">
+                            <span
+                                style="position: absolute; top: 12px; left: 12px; background: #f39c12; color: white; padding: 3px 8px; font-size: 9px; font-weight: 700; border-radius: 2px; text-transform: uppercase;">Best
+                                Seller</span>
+                            <div class="wishlist-btn"
+                                style="position: absolute; top: 12px; right: 12px; background: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                                <i class="far fa-heart"></i>
+                            </div>
+                        </div>
+                        <div class="product-details" style="padding: 15px 0;">
+                            <h3 style="font-size: 15px; margin-bottom: 5px; font-family: 'Inter', sans-serif;">Teal
+                                Banarasi Silk with Silver Floral Meenakari</h3>
+                            <p style="font-size: 12px; color: var(--text-light); margin-bottom: 8px;">Banaras Craft</p>
+                            <div class="price">
+                                <span style="font-weight: 700; font-size: 16px;">₹32,200</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-img"
+                            style="position: relative; height: 380px; border-radius: 8px; overflow: hidden;">
+                            <img src="prod_ivory_saree.png" alt="Saree"
+                                style="width: 100%; height: 100%; object-fit: cover;">
+                            <div class="wishlist-btn"
+                                style="position: absolute; top: 12px; right: 12px; background: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                                <i class="far fa-heart"></i>
+                            </div>
+                        </div>
+                        <div class="product-details" style="padding: 15px 0;">
+                            <h3 style="font-size: 15px; margin-bottom: 5px; font-family: 'Inter', sans-serif;">
+                                Traditional Mysore Crepe Silk - Ivory & Crimson</h3>
+                            <p style="font-size: 12px; color: var(--text-light); margin-bottom: 8px;">Festive Edit</p>
+                            <div class="price" style="display: flex; align-items: center; gap: 8px;">
+                                <span style="font-weight: 700; font-size: 16px;">₹18,750</span>
+                                <span
+                                    style="text-decoration: line-through; color: #999; font-size: 12px;">₹21,000</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-img"
+                            style="position: relative; height: 380px; border-radius: 8px; overflow: hidden;">
+                            <img src="prod_blue_saree.png" alt="Saree"
+                                style="width: 100%; height: 100%; object-fit: cover;">
+                            <div class="wishlist-btn"
+                                style="position: absolute; top: 12px; right: 12px; background: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                                <i class="far fa-heart"></i>
+                            </div>
+                        </div>
+                        <div class="product-details" style="padding: 15px 0;">
+                            <h3 style="font-size: 15px; margin-bottom: 5px; font-family: 'Inter', sans-serif;">Indigo
+                                Blue Tussar Silk with Block Prints</h3>
+                            <p style="font-size: 12px; color: var(--text-light); margin-bottom: 8px;">Artisan's
+                                Handblock</p>
+                            <div class="price">
+                                <span style="font-weight: 700; font-size: 16px;">₹12,400</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-img"
+                            style="position: relative; height: 380px; border-radius: 8px; overflow: hidden;">
+                            <img src="cat_designer.png" alt="Saree"
+                                style="width: 100%; height: 100%; object-fit: cover;">
+                            <div class="wishlist-btn"
+                                style="position: absolute; top: 12px; right: 12px; background: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                                <i class="far fa-heart"></i>
+                            </div>
+                        </div>
+                        <div class="product-details" style="padding: 15px 0;">
+                            <h3 style="font-size: 15px; margin-bottom: 5px; font-family: 'Inter', sans-serif;">Royal
+                                Violet Kancheepuram - Bridal Edition</h3>
+                            <p style="font-size: 12px; color: var(--text-light); margin-bottom: 8px;">Vadhini Series</p>
+                            <div class="price">
+                                <span style="font-weight: 700; font-size: 16px;">₹54,900</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-img"
+                            style="position: relative; height: 380px; border-radius: 8px; overflow: hidden;">
+                            <img src="prod_maroon_detail_1.png" alt="Saree"
+                                style="width: 100%; height: 100%; object-fit: cover;">
+                            <span
+                                style="position: absolute; top: 12px; left: 12px; background: #2ecc71; color: white; padding: 3px 8px; font-size: 9px; font-weight: 700; border-radius: 2px; text-transform: uppercase;">New
+                                Arrival</span>
+                            <div class="wishlist-btn"
+                                style="position: absolute; top: 12px; right: 12px; background: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                                <i class="far fa-heart"></i>
+                            </div>
+                        </div>
+                        <div class="product-details" style="padding: 15px 0;">
+                            <h3 style="font-size: 15px; margin-bottom: 5px; font-family: 'Inter', sans-serif;">Emerald
+                                Green Soft Silk with Temple Border</h3>
+                            <p style="font-size: 12px; color: var(--text-light); margin-bottom: 8px;">Modern Drapes</p>
+                            <div class="price" style="display: flex; align-items: center; gap: 8px;">
+                                <span style="font-weight: 700; font-size: 16px;">₹9,800</span>
+                                <span
+                                    style="text-decoration: line-through; color: #999; font-size: 12px;">₹12,000</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pagination">
+                    <div class="page-btn"><i class="fas fa-chevron-left"></i></div>
+                    <div class="page-btn active">1</div>
+                    <div class="page-btn">2</div>
+                    <div class="page-btn">3</div>
+                    <div class="page-btn">...</div>
+                    <div class="page-btn">12</div>
+                    <div class="page-btn"><i class="fas fa-chevron-right"></i></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        <h3 style="font-family: 'Playfair Display', serif; font-size: 24px; color: white;">PREMIUM
+                            TEXTILES</h3>
+                    </div>
+                    <p>Crafting heritage through the finest silk for over three decades. Experience the tradition of
+                        authentic Indian weaving.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Collections</h4>
+                    <ul>
+                        <li><a href="#">Kancheepuram Silks</a></li>
+                        <li><a href="#">Wedding Silks</a></li>
+                        <li><a href="#">Designer Sarees</a></li>
+                        <li><a href="#">Cotton Collections</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Customer Care</h4>
+                    <ul>
+                        <li><a href="#">Track Order</a></li>
+                        <li><a href="#">Shipping Policy</a></li>
+                        <li><a href="#">Returns & Exchanges</a></li>
+                        <li><a href="#">Store Locator</a></li>
+                    </ul>
+                </div>
+                <div class="newsletter">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe for early access to sales and exclusive heritage stories.</p>
+                    <div class="subscribe-box">
+                        <input type="email" placeholder="Email Address">
+                        <button class="btn btn-primary" style="border-radius: 0;">JOIN</button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Pothys Textiles. All Rights Reserved.</p>
+                <div class="footer-social" style="display: flex; gap: 20px;">
+                    <i class="fab fa-facebook-square"></i>
+                    <i class="fab fa-instagram"></i>
+                    <i class="fab fa-youtube"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
