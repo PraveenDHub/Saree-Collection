@@ -7,7 +7,7 @@
   --text-light: #666666;
   --footer-bg: #1a1a1a;
   --border-color: #eee;
-  --shadow: 0 4px 15px rgba(0,0,0,0.08);
+  --shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
   --border-radius: 8px;
   --container-width: 1200px;
 }
@@ -18,6 +18,11 @@
   box-sizing: border-box;
 }
 
+img {
+  max-width: 100%;
+  height: auto;
+}
+
 body {
   font-family: 'Inter', sans-serif;
   color: var(--text-color);
@@ -25,7 +30,10 @@ body {
   background-color: var(--bg-color);
 }
 
-h1, h2, h3, h4 {
+h1,
+h2,
+h3,
+h4 {
   font-family: 'Playfair Display', serif;
   font-weight: 700;
 }
@@ -43,6 +51,49 @@ ul {
   max-width: var(--container-width);
   margin: 0 auto;
   padding: 0 20px;
+}
+
+/* Hero Section Styles */
+.hero-banner {
+  position: relative;
+  height: 500px;
+  border-radius: 15px;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.6), transparent);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  padding: 80px;
+  color: white;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 600px;
+}
+
+.hero-content h1 {
+  font-size: 56px;
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+
+.hero-content p {
+  font-size: 16px;
+  margin-bottom: 35px;
+  opacity: 0.9;
 }
 
 /* Header Styles */
@@ -225,6 +276,7 @@ footer {
   transition: all 0.3s;
   cursor: pointer;
   border: none;
+  text-align: center;
 }
 
 .btn-primary {
@@ -237,9 +289,9 @@ footer {
 }
 
 .btn-outline {
-  border: 1px solid rgba(255,255,255,0.3);
+  border: 1px solid rgba(255, 255, 255, 0.3);
   color: white;
-  background: rgba(255,255,255,0.1);
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .btn-outline:hover {
@@ -268,4 +320,182 @@ section {
 
 .section-title h2 {
   font-size: 36px;
+}
+
+/* Mobile Menu Toggle */
+.menu-toggle {
+  display: none;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* Responsive Grids */
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+/* Tablet Media Queries (max-width: 1024px) */
+@media (max-width: 1024px) {
+  :root {
+    --container-width: 95%;
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile Media Queries (max-width: 768px) */
+@media (max-width: 768px) {
+  section {
+    padding: 50px 0;
+  }
+
+  .section-title h2 {
+    font-size: 28px;
+  }
+
+  header {
+    padding: 15px 0;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    height: 100vh;
+    width: 250px;
+    background: white;
+    flex-direction: column;
+    padding: 80px 40px;
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+    transition: 0.3s;
+    z-index: 1001;
+  }
+
+  .nav-links.active {
+    right: 0;
+  }
+
+  .search-bar {
+    display: none;
+    /* Hide on mobile to save space, maybe add a search icon toggle later */
+  }
+
+  .account-btn {
+    display: none;
+  }
+
+  .hero-banner {
+    height: 400px;
+  }
+
+  .hero-content {
+    padding: 30px;
+  }
+
+  .hero-content h1 {
+    font-size: 36px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  /* Listing Layout Fix */
+  .listing-layout {
+    grid-template-columns: 1fr !important;
+  }
+
+  .filters {
+    display: none;
+    /* Can be toggled with a button */
+  }
+
+  /* Product Main Fix */
+  .product-main {
+    grid-template-columns: 1fr !important;
+    gap: 30px !important;
+  }
+
+  .product-gallery {
+    flex-direction: column-reverse;
+  }
+
+  .thumbnails {
+    flex-direction: row !important;
+    overflow-x: auto;
+    padding-bottom: 10px;
+  }
+
+  .thumb {
+    flex-shrink: 0;
+  }
+
+  .main-image {
+    height: 450px !important;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .grid-4,
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .section-title h2 {
+    font-size: 24px;
+  }
+
+  .hero-banner {
+    height: 350px !important;
+  }
+
+  .hero-content h1 {
+    font-size: 28px !important;
+  }
+
+  .hero-btns {
+    flex-direction: column;
+    gap: 10px !important;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+  }
+
+  .footer-legal {
+    margin-left: 0 !important;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer-legal a {
+    margin-left: 0 !important;
+  }
 }

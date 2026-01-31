@@ -146,7 +146,7 @@
                     style="font-family: 'Playfair Display', serif; font-size: 24px; color: var(--primary-color); font-weight: 700;">PREMIUM
                     TEXTILES</a>
             </div>
-            <nav class="nav-links">
+            <nav class="nav-links" id="navLinks">
                 <a href="index.html">Collections</a>
                 <a href="products.html">New Arrivals</a>
                 <a href="#">Occasions</a>
@@ -162,6 +162,9 @@
                     <a href="#"><i class="fas fa-shopping-bag"></i></a>
                 </div>
                 <a href="#" class="account-btn">Account</a>
+                <div class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
             </div>
         </div>
     </header>
@@ -236,7 +239,7 @@
                     </div>
                 </div>
 
-                <div class="product-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px;">
+                <div class="product-grid grid-3">
                     <!-- Product Item -->
                     <div class="product-card" onclick="window.location.href='detail.html'" style="cursor: pointer;">
                         <div class="product-img"

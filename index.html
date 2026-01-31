@@ -24,14 +24,15 @@
         <div class="container header-inner">
             <div class="logo">
                 <a href="index.html"
-                    style="font-family: 'Playfair Display', serif; font-size: 24px; color: var(--primary-color); font-weight: 700;">PREMIUM
+                    style="font-family: 'Playfair Display', serif; font-size: 24px; color: var(--primary-color); font-weight: 700;">
                     TEXTILES</a>
             </div>
-            <nav class="nav-links">
+            <nav class="nav-links" id="navLinks">
                 <a href="index.html">Collections</a>
                 <a href="products.html">New Arrivals</a>
                 <a href="#">Occasions</a>
                 <a href="#">Contact</a>
+                <a href="#" class="mobile-only" style="display: none;">Account</a>
             </nav>
             <div class="header-actions">
                 <div class="search-bar">
@@ -39,6 +40,7 @@
                     <input type="text" placeholder="Search silk, zari, weaves...">
                 </div>
                 <div class="action-icons">
+                    <a href="#" class="search-toggle-mobile" style="display: none;"><i class="fas fa-search"></i></a>
                     <a href="#"><i class="far fa-heart"></i></a>
                     <a href="#" style="position: relative;">
                         <i class="fas fa-shopping-bag"></i>
@@ -47,26 +49,25 @@
                     </a>
                 </div>
                 <a href="#" class="account-btn">Account</a>
+                <div class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
             </div>
         </div>
     </header>
 
     <main>
         <!-- Hero Section -->
-        <section class="hero" style="padding: 40px 0;">
+        <section class="hero">
             <div class="container">
-                <div class="hero-banner"
-                    style="position: relative; height: 500px; border-radius: 15px; overflow: hidden; background: url('hero_saree.png') no-repeat center center/cover;">
-                    <div class="hero-overlay"
-                        style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to right, rgba(0,0,0,0.6), transparent);">
-                    </div>
-                    <div class="hero-content"
-                        style="position: relative; z-index: 1; padding: 80px; color: white; height: 100%; display: flex; flex-direction: column; justify-content: center; max-width: 600px;">
+                <div class="hero-banner" style="background-image: url('hero_saree.png');">
+                    <div class="hero-overlay"></div>
+                    <div class="hero-content">
                         <span
                             style="text-transform: uppercase; font-size: 13px; letter-spacing: 2px; margin-bottom: 15px; display: block;">Limited
                             Edition Collection</span>
-                        <h1 style="font-size: 56px; line-height: 1.1; margin-bottom: 20px;">The Royal Silk Affair</h1>
-                        <p style="font-size: 16px; margin-bottom: 35px; opacity: 0.9;">Discover the timeless elegance of
+                        <h1>The Royal Silk Affair</h1>
+                        <p>Discover the timeless elegance of
                             our latest Kancheepuram silk collection. Handloomed with precision and centuries of
                             tradition.</p>
                         <div class="hero-btns" style="display: flex; gap: 20px;">
@@ -91,7 +92,7 @@
                         style="color: var(--primary-color); font-weight: 600; text-decoration: underline;">Browse
                         All</a>
                 </div>
-                <div class="category-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 25px;">
+                <div class="category-grid grid-4">
                     <div class="category-card"
                         style="position: relative; border-radius: 12px; overflow: hidden; height: 400px; cursor: pointer;">
                         <img src="cat_kancheepuram.png" alt="Kancheepuram Silk"
@@ -144,7 +145,7 @@
                     <h2>Handpicked Classics</h2>
                     <div style="width: 50px; height: 3px; background: var(--primary-color); margin: 15px auto;"></div>
                 </div>
-                <div class="product-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px;">
+                <div class="product-grid grid-3">
                     <!-- Product Item -->
                     <div class="product-card"
                         style="background: white; border-radius: 10px; overflow: hidden; transition: transform 0.3s; cursor: pointer;">
@@ -222,7 +223,7 @@
         <!-- Trust Badges -->
         <section class="trust-badges" style="padding: 60px 0;">
             <div class="container">
-                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; text-align: center;">
+                <div class="grid-4" style="text-align: center;">
                     <div class="badge-item">
                         <i class="fas fa-check-circle"
                             style="font-size: 32px; color: var(--primary-color); margin-bottom: 15px;"></i>
